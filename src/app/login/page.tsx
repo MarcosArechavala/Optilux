@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Glasses, ShieldCheck, Lock, Mail, Sparkles } from "lucide-react";
+import { Glasses, ShieldCheck, Lock, Mail, Sparkles, ArrowLeft } from "lucide-react";
 
 const DEMO_ACCOUNTS = [
   {
@@ -44,7 +45,7 @@ export default function LoginPage() {
         setError(json.error || "No se pudo iniciar sesión");
         return;
       }
-      router.push("/");
+      router.push("/app");
       router.refresh();
     } catch {
       setError("Error de red al conectar con el servidor");
@@ -59,6 +60,13 @@ export default function LoginPage() {
         {/* Columna Izquierda: Identidad Clínica + Accesos Rápidos por Rol */}
         <div className="lg:col-span-6 p-6 sm:p-8 bg-gradient-to-br from-primary/15 via-card to-accent/10 border-b lg:border-b-0 lg:border-r border-border flex flex-col justify-between space-y-6">
           <div className="space-y-4">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-primary transition"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Volver al sitio web de OptiLux
+            </Link>
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center shadow-md">
                 <Glasses className="w-6 h-6" />
